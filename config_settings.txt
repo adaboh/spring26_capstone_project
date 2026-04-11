@@ -1,0 +1,4 @@
+# save git password on ther terminal for 8 hours 
+git config --global credential.helper 'cache --timeout=28800'
+
+

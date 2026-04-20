@@ -2,3 +2,146 @@
 git config --global credential.helper 'cache --timeout=28800'
 
 
+# proxmox VE updates 
+
+echo "deb http://download.proxmox.com/debian/pve bookworm pve-no-subscription" > /etc/apt/sources.list.d/pve-no-subscription.list
+
+# disable enterprise repo 
+nano /etc/apt/sources.list.d/ceph.list
+
+
+# domain name 
+kaylabs.com 
+
+#Naming convention 
+PCS - US-OH-LT01  (Win10-US-OHLT1)
+    - US-OH-LT02  (Win10-US-OHLT2)
+
+
+Proxmox names 
+
+Windows Server DC Name: US-WS22-DC01
+Domain Controller name: 
+
+
+# Domain Users 
+OAdaboh
+gen1Law2090 
+
+# Network Setup 
+Spectrum Router (xxxxx)
+        |
+    Cat5 Cable
+        |
+  enp0s31f6 (physical NIC)
+        |
+      vmbr0 (virtual bridge) ← Proxmox OS lives here (xxxxxx)
+        |
+    Your VMs ← connect through vmbr0 to reach internet
+
+
+# 
+# Download directly on Proxmox
+wget https://fedorapeople.org/groups/virt/virtio-win/direct-downloads/stable-virtio/virtio-win.iso -O /var/lib/vz/template/iso/virtio-win.iso
+
+
+ 10.10.10.1/24
+
+ Web GUI      → https://10.10.10.1
+
+
+
+ # Before AD DS installation, and DC promotion 
+###########################
+PS C:\Users\Administrator> ipconfig /all
+
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : WIN-44V465QDQ60
+   Primary Dns Suffix  . . . . . . . :
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+   DNS Suffix Search List. . . . . . : internal
+
+Ethernet adapter Ethernet:
+
+   Connection-specific DNS Suffix  . : internal
+   Description . . . . . . . . . . . : Intel(R) PRO/1000 MT Network Connection
+   Physical Address. . . . . . . . . : BC-24-11-9C-E5-A1
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+   Link-local IPv6 Address . . . . . : fe80::9c0d:df7c:3606:8099%5(Preferred)
+   IPv4 Address. . . . . . . . . . . : 10.10.10.197(Preferred)
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : Saturday, April 11, 2026 7:50:08 AM
+   Lease Expires . . . . . . . . . . : Sunday, April 12, 2026 7:50:09 AM
+   Default Gateway . . . . . . . . . : 10.10.10.1
+   DHCP Server . . . . . . . . . . . : 10.10.10.1
+   DHCPv6 IAID . . . . . . . . . . . : 112993297
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-31-68-E2-00-BC-24-11-9C-E5-A1
+   DNS Servers . . . . . . . . . . . : 10.10.10.1
+   NetBIOS over Tcpip. . . . . . . . : Enabled
+
+
+##########################
+PS C:\Users\Administrator> Get-Service adws,kdc,netlogon,dns
+Get-Service : Cannot find any service with service name 'adws'.
+At line:1 char:1
++ Get-Service adws,kdc,netlogon,dns
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (adws:String) [Get-Service], ServiceCommandException
+    + FullyQualifiedErrorId : NoServiceFoundForGivenName,Microsoft.PowerShell.Commands.GetServiceCommand
+
+Get-Service : Cannot find any service with service name 'kdc'.
+At line:1 char:1
++ Get-Service adws,kdc,netlogon,dns
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (kdc:String) [Get-Service], ServiceCommandException
+    + FullyQualifiedErrorId : NoServiceFoundForGivenName,Microsoft.PowerShell.Commands.GetServiceCommand
+
+Get-Service : Cannot find any service with service name 'dns'.
+At line:1 char:1
++ Get-Service adws,kdc,netlogon,dns
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : ObjectNotFound: (dns:String) [Get-Service], ServiceCommandException
+    + FullyQualifiedErrorId : NoServiceFoundForGivenName,Microsoft.PowerShell.Commands.GetServiceCommand
+
+
+Status   Name               DisplayName
+------   ----               -----------
+
+
+
+# Departments 
+# Domain Users --> 
+IT 
+Pharmacy 
+Finance 
+Sales & Mktg
+
+##  redirect any new computers to the workstation ou 
+PS C:\Users\Administrator> redircmp "OU=Workstations,DC=kaylabs,DC=com"
+Redirection was successful.
+
+Add-Computer -DomainName "kaylabs.com" `
+    -NewName "WIN10-LAB1" `
+    -Credential (Get-Credential) `
+
+
+systeminfo | findstr /B /C:"Domain"
+
+systeminfo | findstr /B /C:"Domain"
+
+C:\Users\oadaboh>systeminfo | findstr /B /C:"Domain"
+Domain:                    kaylabs.com
+
+C:\Users\oadaboh>systeminfo | findstr /B /C:"Domain"
+Domain:                    kaylabs.com
+
+PS C:\Users\sysadmin> systeminfo  |findstr /B /C:"Domain"
+Domain:                    WORKGROUP
+
+PS C:\Users\sysadmin> (Get-WmiObject Win32_ComputerSystem).Domain
+WORKGROUP
+PS C:\Users\sysadmin>
